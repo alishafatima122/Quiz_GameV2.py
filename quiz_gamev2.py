@@ -2,7 +2,7 @@
 # Quiz game version 2.0
 # language: Python
 #==================================
-import random
+import sys
 
 questions = [
     {
@@ -32,12 +32,21 @@ questions = [
     }
 ]
 
+# Ctrl-D (end of input) makes input() raise EOFError,
+# so we catch it and close the program nicely instead of crashing
+def get_input(prompt):
+    try:
+        return input(prompt)
+    except EOFError:
+        print("\nGoodbye!")
+        sys.exit()
+
 while True:
   print("=====================Welcome to the Quiz Game!========================")
   print("1. Start Quiz")
   print("2. Exit")
 
-  choice = input("Enter your choice (1 or 2): ")
+  choice = get_input("Enter your choice (1 or 2): ")
   if choice == "1":
         score = 0
         # becomes True when the player types "exit" during the quiz
@@ -47,7 +56,7 @@ while True:
             print(f"Question {i + 1}: {questions[i]['question']}")
             for option in questions[i]["options"]:
                 print(f"  - {option}")
-            user_answer = input("Your answer: ").strip().lower()
+            user_answer = get_input("Your answer: ").strip().lower()
             # the correct answer is stored inside each question's dictionary
             correct_answer = questions[i]["answer"]
             if user_answer == "exit":
