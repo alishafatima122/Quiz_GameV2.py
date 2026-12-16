@@ -41,7 +41,10 @@ while True:
   if choice == "1":
         score = 0
         for i in range(len(questions)):
-            print(f"Question {i + 1}: {questions[i]}")
+            # show only the question and its options, not the answer
+            print(f"Question {i + 1}: {questions[i]['question']}")
+            for option in questions[i]["options"]:
+                print(f"  - {option}")
             user_answer = input("Your answer: ").strip().lower()
             # the correct answer is stored inside each question's dictionary
             correct_answer = questions[i]["answer"]
@@ -58,3 +61,7 @@ while True:
                 print(f"Incorrect! The correct answer is: {correct_answer}\n")
                 
         print(f"Your final score is: {score}/{len(questions)}\n")
+
+  elif choice == "2":
+        print("Goodbye!")
+        break
