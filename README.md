@@ -3,13 +3,14 @@
 A Python-based quiz application where users answer multiple-choice questions and receive their final score.
 
 ## Features
-- Multiple-choice questions
+- Multiple-choice questions (type the answer as it is written in the options)
 - Score calculation
 - User input handling
-- Improved code structure using functions
+- Type "exit" during the quiz to quit
+- Questions stored as dictionaries with their options and answer
 
 ## Concepts Practiced
-- Functions
+- Dictionaries
 - Lists
 - Loops
 - Conditional statements
