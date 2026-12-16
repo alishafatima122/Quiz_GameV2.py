@@ -27,8 +27,8 @@ questions = [
     },
     {
       "question":"What is the correct file mode for reading in binary?",
-      "options":["r+b","rb+","br+","b+r"],
-        "answer":"rb+"
+      "options":["rb","wb","r","ab"],
+        "answer":"rb"
     }
 ]
 
@@ -40,6 +40,8 @@ while True:
   choice = input("Enter your choice (1 or 2): ")
   if choice == "1":
         score = 0
+        # becomes True when the player types "exit" during the quiz
+        quit_game = False
         for i in range(len(questions)):
             # show only the question and its options, not the answer
             print(f"Question {i + 1}: {questions[i]['question']}")
@@ -50,6 +52,7 @@ while True:
             correct_answer = questions[i]["answer"]
             if user_answer == "exit":
                 print("Exiting the game. Goodbye!")
+                quit_game = True
                 break
 
             # .lower() so that capital letters don't make a right answer wrong
@@ -60,8 +63,15 @@ while True:
             else:
                 print(f"Incorrect! The correct answer is: {correct_answer}\n")
                 
+        # leave the whole game, not just the questions
+        if quit_game:
+            break
+
         print(f"Your final score is: {score}/{len(questions)}\n")
 
   elif choice == "2":
         print("Goodbye!")
         break
+
+  else:
+        print("Invalid choice. Please enter 1 or 2.\n")
