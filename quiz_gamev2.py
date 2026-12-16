@@ -43,15 +43,18 @@ while True:
         for i in range(len(questions)):
             print(f"Question {i + 1}: {questions[i]}")
             user_answer = input("Your answer: ").strip().lower()
+            # the correct answer is stored inside each question's dictionary
+            correct_answer = questions[i]["answer"]
             if user_answer == "exit":
                 print("Exiting the game. Goodbye!")
                 break
 
-            elif user_answer == answers[i]:
+            # .lower() so that capital letters don't make a right answer wrong
+            elif user_answer == correct_answer.lower():
                 print("Correct!\n")
                 score += 1
 
             else:
-                print(f"Incorrect! The correct answer is: {answers[i]}\n")
+                print(f"Incorrect! The correct answer is: {correct_answer}\n")
                 
         print(f"Your final score is: {score}/{len(questions)}\n")
